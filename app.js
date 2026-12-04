@@ -34,12 +34,13 @@ function initLiquidGlass(root = document) {
   });
 }
 
+/* خواندن زبان ذخیره‌شده از حافظه مرورگر */
+let currentLang = localStorage.getItem("site_lang") || "fa";
+let toastTimer = null;
+
 /* =========================================================
    منطق صفحه اصلی (index.html)
    ========================================================= */
-let currentLang = "fa";
-let toastTimer = null;
-
 function showToast(message) {
   const toast = document.getElementById("toast");
   const toastText = document.getElementById("toastText");
@@ -93,8 +94,7 @@ function handleEmailClick() {
   showToast(currentLang === "fa" ? "ایمیل کپی شد! (amiirkabiirii@gmail.com)" : "Email copied! (amiirkabiirii@gmail.com)");
 }
 
-function toggleLanguage() {
-  currentLang = currentLang === "fa" ? "en" : "fa";
+function applyHomeLanguage() {
   const htmlEl = document.documentElement;
   htmlEl.setAttribute("lang", currentLang);
   htmlEl.setAttribute("dir", currentLang === "fa" ? "rtl" : "ltr");
@@ -116,6 +116,12 @@ function toggleLanguage() {
   document.querySelectorAll("[data-fa][data-en]").forEach(el => {
     el.textContent = el.getAttribute(currentLang === "fa" ? "data-fa" : "data-en");
   });
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === "fa" ? "en" : "fa";
+  localStorage.setItem("site_lang", currentLang);
+  applyHomeLanguage();
 }
 
 function openPhoto() {
@@ -433,7 +439,6 @@ function initLineagePage() {
     early_islamic: { fa: "صدر اسلام و خاندان عصمت و طهارت", en: "Early Islamic Era & Ahl al-Bayt" }
   };
 
-  let lang = "fa";
   let onlyNotable = false;
 
   const searchInput = document.getElementById("searchInput");
@@ -442,27 +447,27 @@ function initLineagePage() {
 
   function render() {
     const query = searchInput.value.trim().toLowerCase();
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
 
     document.getElementById("backLink").textContent =
-      lang === "fa" ? "← بازگشت به صفحه اصلی" : "← Back to Home";
+      currentLang === "fa" ? "← بازگشت به صفحه اصلی" : "← Back to Home";
     document.getElementById("headerBadge").textContent =
-      lang === "fa"
+      currentLang === "fa"
         ? "🏛 نسل ۶ام امیرکبیر • 🕋 نسل ۳۵ام امام حسن (ع) • نسل ۳۷ام پیامبر (ص)"
         : "🏛 6th Gen of Amir Kabir • 🕋 35th Gen of Imam Hasan (AS) • 37th Gen of Prophet Muhammad (PBUH)";
     document.getElementById("pageTitle").textContent =
-      lang === "fa" ? "شجره‌نامه و تبارنامه" : "Genealogy & Ancestral Lineage";
+      currentLang === "fa" ? "شجره‌نامه و تبارنامه" : "Genealogy & Ancestral Lineage";
     document.getElementById("pageSubtitle").textContent =
-      lang === "fa"
+      currentLang === "fa"
         ? "۳۸ نسل پیوسته از سادات طباطبایی تبریز و خاندان امیرکبیری تا حضرت محمد مصطفی (ص)"
         : "38 Continuous Generations of the Tabatabaei Sayyids of Tabriz & Amirkabiri Family to Prophet Muhammad (PBUH)";
     searchInput.placeholder =
-      lang === "fa" ? "جستجوی نام، لقب یا خاندان..." : "Search name, title, or family...";
+      currentLang === "fa" ? "جستجوی نام، لقب یا خاندان..." : "Search name, title, or family...";
     filterBtn.textContent =
-      lang === "fa" ? "شخصیت‌های دارای عنوان و پیوند تاریخی" : "Notable Figures & Alliances";
+      currentLang === "fa" ? "شخصیت‌های دارای عنوان و پیوند تاریخی" : "Notable Figures & Alliances";
     document.getElementById("langLabel").textContent =
-      lang === "fa" ? "EN" : "FA";
+      currentLang === "fa" ? "EN" : "FA";
 
     container.innerHTML = "";
     let currentEra = "";
@@ -488,7 +493,7 @@ function initLineagePage() {
         currentEra = person.era;
         const eraEl = document.createElement("div");
         eraEl.className = "era-header";
-        eraEl.textContent = eras[currentEra][lang];
+        eraEl.textContent = eras[currentEra][currentLang];
         container.appendChild(eraEl);
 
         timelineDiv = document.createElement("div");
@@ -499,19 +504,19 @@ function initLineagePage() {
       const card = document.createElement("div");
       card.className = `node ${person.notable ? "notable" : ""}`;
 
-      const genLabel = lang === "fa"
+      const genLabel = currentLang === "fa"
         ? (person.gen === 38 ? "نسل ۳۸ (سرسلسله)" : `نسل ${person.gen}`)
         : (person.gen === 38 ? "Gen 38 (Patriarch)" : `Gen ${person.gen}`);
-      const spouseLabel = lang === "fa" ? "همسر / پیوند نسبی:" : "Spouse / Lineage Link:";
+      const spouseLabel = currentLang === "fa" ? "همسر / پیوند نسبی:" : "Spouse / Lineage Link:";
 
       card.innerHTML = `
         <div class="node-top">
-          <span class="name">${person.name[lang]}</span>
+          <span class="name">${person.name[currentLang]}</span>
           <span class="gen-badge">${genLabel}</span>
         </div>
-        ${person.title[lang] ? `<div class="title-tag">${person.title[lang]}</div>` : ""}
-        ${person.note && person.note[lang] ? `<div class="note-text">${person.note[lang]}</div>` : ""}
-        ${person.spouse ? `<div class="spouse"><strong>${spouseLabel}</strong> ${person.spouse[lang]}</div>` : ""}
+        ${person.title[currentLang] ? `<div class="title-tag">${person.title[currentLang]}</div>` : ""}
+        ${person.note && person.note[currentLang] ? `<div class="note-text">${person.note[currentLang]}</div>` : ""}
+        ${person.spouse ? `<div class="spouse"><strong>${spouseLabel}</strong> ${person.spouse[currentLang]}</div>` : ""}
       `;
 
       timelineDiv.appendChild(card);
@@ -520,7 +525,7 @@ function initLineagePage() {
     if (count === 0) {
       const emptyEl = document.createElement("div");
       emptyEl.className = "empty-state";
-      emptyEl.textContent = lang === "fa"
+      emptyEl.textContent = currentLang === "fa"
         ? "موردی مطابق با جستجوی شما یافت نشد."
         : "No matching ancestors found.";
       container.appendChild(emptyEl);
@@ -536,7 +541,8 @@ function initLineagePage() {
     render();
   });
   langBtn.addEventListener("click", () => {
-    lang = lang === "fa" ? "en" : "fa";
+    currentLang = currentLang === "fa" ? "en" : "fa";
+    localStorage.setItem("site_lang", currentLang);
     render();
   });
 
@@ -546,5 +552,8 @@ function initLineagePage() {
 /* اجرای خودکار پس از بارگذاری صفحه */
 document.addEventListener("DOMContentLoaded", () => {
   initLiquidGlass(document);
+  if (document.body.classList.contains("home-page")) {
+    applyHomeLanguage();
+  }
   initLineagePage();
 });
