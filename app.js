@@ -361,7 +361,11 @@ function initLineagePage() {
       gen: 32, era: "early_islamic", notable: true,
       name: { fa: "ابراهیم الطباطبا", en: "Ebrahim al-Tabataba" },
       title: { fa: "نیای بزرگ سادات طباطبایی", en: "Patriarch of the Tabatabaei Sayyids" },
-      note: null, spouse: null
+      note: {
+        fa: "نسب ایشان از سوی پدر به امام حسن مجتبی (ع) و از سوی مادر به امام حسین (ع) می‌رسد.",
+        en: "Descended paternally from Imam Hassan (AS) and maternally from Imam Hussein (AS)."
+      },
+      spouse: null
     },
     {
       gen: 33, era: "early_islamic", notable: true,
@@ -384,14 +388,41 @@ function initLineagePage() {
     {
       gen: 36, era: "early_islamic", notable: true,
       name: { fa: "امام حسن مجتبی (علیه‌السلام)", en: "Imam Hassan al-Mujtaba (AS)" },
-      title: { fa: "سبط اکبر پیامبر (ص)", en: "Second Shia Imam" },
-      note: null, spouse: null
+      title: {
+        fa: "نوه پیامبر اکرم (ص) و سبط اکبر پیامبر (ص)",
+        en: "Grandson of Prophet Muhammad (PBUH) & Second Shia Imam"
+      },
+      note: {
+        fa: "نوه بزرگوار پیامبر اکرم (ص)؛ همچنین نسب سادات طباطبایی از سوی مادر ابراهیم طباطبا به امام حسین (علیه‌السلام) متصل است.",
+        en: "Grandson of Prophet Muhammad (PBUH); the Tabatabaei lineage also connects maternally to Imam Hussein (AS)."
+      },
+      spouse: null
     },
     {
       gen: 37, era: "early_islamic", notable: true,
       name: { fa: "امیرالمؤمنین علی بن ابی‌طالب (علیه‌السلام)", en: "Imam Ali ibn Abi Talib (AS)" },
-      title: { fa: "امیرالمؤمنین", en: "First Shia Imam" },
-      note: null, spouse: null
+      title: {
+        fa: "امیرالمؤمنین — داماد و پسرعموی پیامبر اکرم (ص)",
+        en: "Commander of the Faithful — Son-in-law & Cousin of Prophet Muhammad (PBUH)"
+      },
+      note: null,
+      spouse: {
+        fa: "حضرت فاطمه زهرا (سلام‌الله‌علیها)، دختر گرامی پیامبر اکرم (ص)",
+        en: "Lady Fatimah al-Zahra (SA), Beloved Daughter of Prophet Muhammad (PBUH)"
+      }
+    },
+    {
+      gen: 38, era: "early_islamic", notable: true,
+      name: { fa: "حضرت محمد مصطفی (صلی‌الله‌علیه‌وآله‌وسلم)", en: "Prophet Muhammad al-Mustafa (PBUH)" },
+      title: {
+        fa: "پیامبر اکرم (ص) — سرسلسله خاندان",
+        en: "The Messenger of Allah (PBUH) — Patriarch of the Lineage"
+      },
+      note: {
+        fa: "اتصال نسب شریف از طریق دختر بزرگوارشان حضرت فاطمه زهرا (سلام‌الله‌علیها) و نوه گرامی‌شان امام حسن مجتبی (علیه‌السلام).",
+        en: "Direct bloodline connection through his daughter Lady Fatimah al-Zahra (SA) and his grandson Imam Hassan al-Mujtaba (AS)."
+      },
+      spouse: null
     }
   ];
 
@@ -418,14 +449,14 @@ function initLineagePage() {
       lang === "fa" ? "← بازگشت به صفحه اصلی" : "← Back to Home";
     document.getElementById("headerBadge").textContent =
       lang === "fa"
-        ? "🏛 نسل ۶ام امیرکبیر • 🕋 نسل ۳۵ام امام حسن (ع)"
-        : "🏛 6th Gen of Amir Kabir • 🕋 35th Gen of Imam Hasan (AS)";
+        ? "🏛 نسل ۶ام امیرکبیر • 🕋 نسل ۳۵ام امام حسن (ع) • نسل ۳۷ام پیامبر (ص)"
+        : "🏛 6th Gen of Amir Kabir • 🕋 35th Gen of Imam Hasan (AS) • 37th Gen of Prophet Muhammad (PBUH)";
     document.getElementById("pageTitle").textContent =
       lang === "fa" ? "شجره‌نامه و تبارنامه" : "Genealogy & Ancestral Lineage";
     document.getElementById("pageSubtitle").textContent =
       lang === "fa"
-        ? "۳۷ نسل پیوسته از سادات طباطبایی تبریز و خاندان امیرکبیری تا امیرالمؤمنین (ع)"
-        : "37 Continuous Generations of the Tabatabaei Sayyids of Tabriz & Amirkabiri Family";
+        ? "۳۸ نسل پیوسته از سادات طباطبایی تبریز و خاندان امیرکبیری تا حضرت محمد مصطفی (ص)"
+        : "38 Continuous Generations of the Tabatabaei Sayyids of Tabriz & Amirkabiri Family to Prophet Muhammad (PBUH)";
     searchInput.placeholder =
       lang === "fa" ? "جستجوی نام، لقب یا خاندان..." : "Search name, title, or family...";
     filterBtn.textContent =
@@ -468,7 +499,9 @@ function initLineagePage() {
       const card = document.createElement("div");
       card.className = `node ${person.notable ? "notable" : ""}`;
 
-      const genLabel = lang === "fa" ? `نسل ${person.gen}` : `Gen ${person.gen}`;
+      const genLabel = lang === "fa"
+        ? (person.gen === 38 ? "نسل ۳۸ (سرسلسله)" : `نسل ${person.gen}`)
+        : (person.gen === 38 ? "Gen 38 (Patriarch)" : `Gen ${person.gen}`);
       const spouseLabel = lang === "fa" ? "همسر / پیوند نسبی:" : "Spouse / Lineage Link:";
 
       card.innerHTML = `
